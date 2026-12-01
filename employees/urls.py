@@ -1,5 +1,6 @@
 # employees/urls.py
 from django.urls import path
+
 from .views import EmployeeDetailView, EmployeeListView, IndexView
 
 app_name = "employees"

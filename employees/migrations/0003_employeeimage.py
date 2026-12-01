@@ -7,22 +7,48 @@ from django.db import migrations, models
 class Migration(migrations.Migration):
 
     dependencies = [
-        ('employees', '0002_employee_first_name_employee_last_name_and_more'),
+        ("employees", "0002_employee_first_name_employee_last_name_and_more"),
     ]
 
     operations = [
         migrations.CreateModel(
-            name='EmployeeImage',
+            name="EmployeeImage",
             fields=[
-                ('id', models.BigAutoField(auto_created=True, primary_key=True, serialize=False, verbose_name='ID')),
-                ('image', models.ImageField(upload_to='employees/', verbose_name='Изображение')),
-                ('order', models.PositiveIntegerField(default=0, verbose_name='Порядковый номер')),
-                ('employee', models.ForeignKey(on_delete=django.db.models.deletion.CASCADE, related_name='images', to='employees.employee', verbose_name='Сотрудник')),
+                (
+                    "id",
+                    models.BigAutoField(
+                        auto_created=True,
+                        primary_key=True,
+                        serialize=False,
+                        verbose_name="ID",
+                    ),
+                ),
+                (
+                    "image",
+                    models.ImageField(
+                        upload_to="employees/", verbose_name="Изображение"
+                    ),
+                ),
+                (
+                    "order",
+                    models.PositiveIntegerField(
+                        default=0, verbose_name="Порядковый номер"
+                    ),
+                ),
+                (
+                    "employee",
+                    models.ForeignKey(
+                        on_delete=django.db.models.deletion.CASCADE,
+                        related_name="images",
+                        to="employees.employee",
+                        verbose_name="Сотрудник",
+                    ),
+                ),
             ],
             options={
-                'verbose_name': 'Изображение сотрудника',
-                'verbose_name_plural': 'Изображения сотрудников',
-                'ordering': ['order'],
+                "verbose_name": "Изображение сотрудника",
+                "verbose_name_plural": "Изображения сотрудников",
+                "ordering": ["order"],
             },
         ),
     ]

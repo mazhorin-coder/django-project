@@ -1,8 +1,9 @@
-from django.db.models.signals import post_delete
-from django.dispatch import receiver
 from django.contrib.auth.models import User
 from django.core.validators import MaxValueValidator, MinValueValidator
 from django.db import models
+from django.db.models.signals import post_delete
+from django.dispatch import receiver
+from django.utils import timezone
 
 
 class Skill(models.Model):
@@ -35,10 +36,15 @@ class Employee(models.Model):
         Skill, through="EmployeeSkill", verbose_name="Навыки"
     )
     description = models.TextField("Описание", blank=True)
+    date_of_employment = models.DateField("Дата приема на работу", default=timezone.now)
 
     class Meta:
         verbose_name = "Сотрудник"
         verbose_name_plural = "Сотрудники"
+
+    @property
+    def experience_days(self):
+        return (timezone.now().date() - self.date_of_employment).days
 
     def __str__(self):
         return f"{self.last_name} {self.first_name} {self.middle_name}".strip()
@@ -68,15 +74,18 @@ class EmployeeSkill(models.Model):
     def __str__(self):
         return f"{self.employee} - {self.skill} ({self.level}/10)"
 
+
 class EmployeeImage(models.Model):
     employee = models.ForeignKey(
         Employee,
         on_delete=models.CASCADE,
         related_name="images",
-        verbose_name="Сотрудник"
+        verbose_name="Сотрудник",
     )
     image = models.ImageField("Изображение", upload_to="employees/")
-    order = models.PositiveIntegerField("Порядковый номер", default=1, validators=[MinValueValidator(1)])
+    order = models.PositiveIntegerField(
+        "Порядковый номер", default=1, validators=[MinValueValidator(1)]
+    )
 
     class Meta:
         verbose_name = "Изображение сотрудника"

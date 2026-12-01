@@ -3,8 +3,22 @@
 {% block title %}{{ employee.first_name }} {{ employee.last_name }}{% endblock %}
 
 {% block content %}
+    {# 1. Заглавное фото  #}
+    {% with main_photo=employee.images.all.0 %}
+        {% if main_photo %}
+            <img src="{{ main_photo.image.url }}" alt="Заглавное фото {{ employee.first_name }}" style="max-width: 300px;">
+        {% endif %}
+    {% endwith %}
+
     <h1>{{ employee.last_name }} {{ employee.first_name }} {{ employee.middle_name }}</h1>
     <p><strong>Пол:</strong> {{ employee.get_gender_display }}</p>
+    
+    {# 2. Стаж в днях #}
+    <p><strong>Стаж работы в компании:</strong> {{ employee.experience_days }} дн.</p>
+
+    {# 3. Номер стола #}
+    <p><strong>Номер стола:</strong> {{ employee.workplace.table_number|default:"Не назначен" }}</p>
+
     {% if employee.description %}
         <p><strong>Описание:</strong> {{ employee.description }}</p>
     {% endif %}
@@ -18,12 +32,13 @@
         {% endfor %}
     </ul>
 
+    {# 4. Галерея изображений #}
     <h3>Галерея:</h3>
     <div>
-        {% for img in employee.images.all %}
+        {% for img in employee.images.all|slice:"1:" %}
             <img src="{{ img.image.url }}" alt="Фото {{ employee.first_name }}" style="max-width: 250px; margin-right: 10px;">
         {% empty %}
-            <p>Фотографии отсутствуют.</p>
+            <p> Фотографии отсутствуют.</p>
         {% endfor %}
     </div>
 {% endblock %}
